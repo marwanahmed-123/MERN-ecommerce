@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed:superadmin": "tsx src/seed-superadmin.ts"
   },
   "keywords": [],
   "author": "",
@@ -29,12 +32,18 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.1",
+    "@types/supertest": "^7.2.1",
     "eslint": "^10.7.0",
+    "mongodb-memory-server": "^11.2.0",
     "prettier": "^3.9.5",
+    "supertest": "^7.2.2",
     "tsx": "^4.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
   },
   "allowScripts": {
-    "esbuild@0.28.1": true
+    "esbuild@0.28.1": true,
+    "bcrypt@6.0.0": true,
+    "mongodb-memory-server@11.2.0": true
   }
 }

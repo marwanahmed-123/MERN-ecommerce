@@ -1,8 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import { Role } from "../../shared/constants/roles.js";
 import { UserStatus } from "../../shared/constants/user-status.js";
-import type { IImage } from "../../shared/types/image.js";
-import { imageSchema } from "../../shared/schemas/image.schema.js";
 import type { IPhone } from "../../shared/types/phone.js";
 import { phoneSchema } from "../../shared/schemas/phone.schema.js";
 
@@ -12,7 +10,6 @@ export interface IUser {
   email: string;
   passwordHash: string;
   phone?: IPhone;
-  avatar?: IImage;
   role: Role;
   status: UserStatus;
   isEmailVerified: boolean;
@@ -42,7 +39,6 @@ const userSchema = new Schema<IUser>(
       type: phoneSchema,
       default: null,
     },
-    avatar: { type: imageSchema, default: null },
     role: {
       type: String,
       enum: Object.values(Role),

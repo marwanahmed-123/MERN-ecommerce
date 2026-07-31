@@ -1,18 +1,27 @@
 import { Permission } from "./permissions.js";
 import { Role } from "./roles.js";
-const adminPermissions = [
+const adminPermissions = new Set<Permission>([
   Permission.MANAGE_ALL_PRODUCTS,
   Permission.MANAGE_ALL_ORDERS,
   Permission.MANAGE_CATEGORIES,
   Permission.MANAGE_USERS,
   Permission.MANAGE_REVIEWS,
-  Permission.CREATE_VENDOR,
-];
-export const RolePermissions: Record<Role, Permission[]> = {
-  [Role.USER]: [],
+  Permission.MANAGE_VENDORS,
+]);
 
-  [Role.VENDOR]: [Permission.MANAGE_OWN_PRODUCTS, Permission.MANAGE_OWN_ORDERS],
+export const RolePermissions: Readonly<Record<Role, ReadonlySet<Permission>>> =
+  {
+    [Role.USER]: new Set(),
 
-  [Role.ADMIN]: adminPermissions,
-  [Role.SUPER_ADMIN]: [...adminPermissions, Permission.CREATE_ADMIN],
-};
+    [Role.VENDOR]: new Set([
+      Permission.MANAGE_OWN_PRODUCTS,
+      Permission.MANAGE_OWN_ORDERS,
+    ]),
+
+    [Role.ADMIN]: adminPermissions,
+
+    [Role.SUPER_ADMIN]: new Set([
+      ...adminPermissions,
+      Permission.MANAGE_ADMINS,
+    ]),
+  };

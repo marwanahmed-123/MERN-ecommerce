@@ -5,7 +5,7 @@ export type CreateUserInput = Pick<
   IUser,
   "firstName" | "lastName" | "email" | "passwordHash"
 > &
-  Partial<Pick<IUser, "phone" | "avatar">>;
+  Partial<Pick<IUser, "phone">>;
 
 /** Finds a user by email, optionally including the normally-hidden password hash. */
 function normalizeEmail(email: string): string {
@@ -37,7 +37,7 @@ export async function updateLastLogin(userId: string) {
   return User.findByIdAndUpdate(
     userId,
     { $set: { lastLoginAt: new Date() } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
 }
 
